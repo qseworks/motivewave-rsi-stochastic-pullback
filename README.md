@@ -1,16 +1,31 @@
-# RSI + Stochastic Pullback
+# RSI + Stochastic Pullback for MotiveWave
 
-A **MotiveWave price overlay** for reviewing countertrend moves. A teal triangle below a completed bar flags a bullish RSI turn near an oversold Stochastic. A coral triangle above a bar flags the bearish counterpart. Hover over a marker for the RSI turn, the Stochastic reading and its timing. These are watch candidates. The study has no order or account logic.
+This price overlay marks a completed RSI turn when Stochastic is near an extreme and the trend agrees. Look for a **teal triangle below the low** on a bullish pullback or a **coral triangle above the high** on a bearish one. Hover over a triangle to see the RSI turn, the Stochastic reading and when it occurred.
 
-## Import and try it in five minutes
+**[Download the v1.0.0 JAR](https://github.com/qseworks/motivewave-rsi-stochastic-pullback/releases/download/v1.0.0/RSIStochasticPullback.jar)** · [Release notes](https://github.com/qseworks/motivewave-rsi-stochastic-pullback/releases/tag/v1.0.0) · [Installation](#install-and-check-the-study) · [Build and test](#build-and-test)
 
-1. On a disposable chart in a Java 25 compatible version of MotiveWave, choose **Study → All Studies → Import** and select **`dist/RSIStochasticPullback.jar`** or the separately downloaded JAR. Search for **RSI + Stochastic Pullback** or open **Study → QSE Works**. See [MotiveWave’s import instructions](https://docs.motivewave.com/knowledge-base/study/add-a-custom-study).
-2. Start with several hundred standard, time-based candles. Leave alerts off. Check the last completed candle and scroll back. The study draws markers on price. Its RSI, smoothed %K, %D, trend (+1, 0, −1) and two pullback flags are available in cursor data.
-3. Find a triangle. Hover and compare with the prior two bars. For a teal marker, RSI must have fallen into 40–50 on the preceding bar and then risen. %K must be at or below 20 on the turn or preceding bar. For coral, look for a rise into 50–60 followed by a drop and %K at or above 80. The marker belongs on the bar that proves the turn.
-4. On the **Pullback** tab choose **Manual downtrend**. All bullish markers should disappear. Choose **Manual uptrend** to see only bullish candidates. If examples are scarce, temporarily set the floor to 30, ceiling to 70, extremes to 40 and 60, and **Bars including turn** to 3. Restore the defaults after this check.
-5. Step through that section in replay. The forming bar should stay unmarked. After a qualifying close, reload with the same history and settings and check for a single marker at that time. Replay and reload stay silent.
+![Two synthetic pullbacks with a teal triangle below the bullish turn and a coral triangle above the bearish turn on bar 69.](docs/pullbacks.png)
 
-**Optional live alerts.** Under **Periods & display**, switch on **Enable live close signals**. In MotiveWave’s **Signals** tab enable each desired direction and choose how to receive it. Each marker can be hidden independently of signals. This study emits at most one event per new start time on a sequential, latest-bar close callback. It suppresses initial loads, bulk catch-up, settings edits, replay, historical views and repeated callbacks. Distinct bars sharing one start time can share this alert limit.
+*The packaged study generated both markers from [synthetic bars](#reproduce-the-examples). The preview shows bars 45–69. The captions and highlighted columns explain the examples.*
+
+## Install and check the study
+
+1. Download **`RSIStochasticPullback.jar`** using the link above. The study requires a Java 25 compatible version of MotiveWave. The JAR is the only file needed for installation.
+2. In MotiveWave, open **Study → All Studies → Import** and select the JAR. On the chart, select **Study → QSE Works → RSI + Stochastic Pullback**. You can also search by name. [MotiveWave’s import instructions](https://docs.motivewave.com/knowledge-base/study/add-a-custom-study)
+3. Start with several hundred standard time-based candles. Leave alerts off. Look for the study name on the price chart. Cursor data includes RSI, smoothed %K, %D, trend (+1, 0, −1) and both pullback flags.
+4. Hover over a marker. Compare its bar with the preceding two bars using the [mechanical rules](#mechanical-rules). Step through that section in replay. The forming bar should stay unmarked. Reload the same history with the same settings and check for a single marker at that time.
+
+### The study name appears but there are no triangles
+
+This study draws only qualifying turns on the price chart. It has no separate oscillator panel. A valid chart can have **zero matches**, especially on a longer timeframe. The first possible default marker is on the 56th closed bar.
+
+On a temporary chart, check that the markers are enabled under **Periods & display**. Load more history or try another timeframe. To inspect one direction, select **Manual uptrend** or **Manual downtrend** under **Pullback**. For a display check, you can temporarily widen the RSI zones to 30–50 and 50–70, set the Stochastic thresholds to 40 and 60, and set **Bars including turn** to 3. These settings change which bars qualify. Restore the defaults after checking.
+
+### Optional live alerts
+
+Under **Periods & display**, turn on **Enable live close signals**. In MotiveWave’s **Signals** tab, enable the desired directions and choose how to receive them. Hiding a marker leaves its alert setting unchanged.
+
+The study emits at most one event per new bar start time on a sequential close at the latest bar. It suppresses initial loads, bulk catch-up, settings edits, replay, historical views and duplicate close callbacks. Distinct bars sharing one start time can share this alert limit. The study places no orders and has no account logic.
 
 ## Kennedy’s pattern and the choices in this study
 
@@ -30,7 +45,7 @@ Let **t** be the latest completed bar, **p** the preceding bar and **q** the bar
 | Smoothed %K | ≤ 20 at t or p | ≥ 80 at t or p |
 | Marker | Below low of t | Above high of t |
 
-- All rows must agree. Zone boundaries count, equal consecutive RSI readings fail the strict turn. Only the completed turn is marked. There is no early setup marker or backdating. A candle pattern, a %K/%D cross, divergence and a moving-average cross are all separate considerations. See *Moving Averages, RSI, and Stochastic – Part 3* (1 Aug 2019).
+- All rows must agree. Zone boundaries count. Equal consecutive RSI readings fail the strict turn. Only the completed turn is marked. There is no early setup marker or backdating. A candle pattern, a %K/%D cross, divergence and a moving-average cross are all separate considerations. See *Moving Averages, RSI, and Stochastic – Part 3* (1 Aug 2019).
 - **SMA slope** is the default trend proxy. Compare the 50-close simple moving average at p with its value five bars earlier. A rise selects up, a fall selects down and equality vetoes both. The length and spacing are adjustable.
 - **5 EMA and 10 SMA vs 30 SMA** requires both shorter averages above the 30 SMA at p for up, or both below for down. Equality or disagreement vetoes both. Seed the EMA with five closes, then use weight 1/3. This optional rule mirrors a trend example in *RSI/Stochastic Combination* (11 Apr 2019). **Manual** applies one chosen direction to the entire visible history and bypasses the average filter.
 - **Measure** selects %K (default) or %D. **Bars including turn** checks t and up to the preceding N−1 closed bars. The most recent qualifying value wins. A value arriving later cannot qualify an earlier turn. Adjust the RSI floor, ceiling and Stochastic limits to change the tolerance.
@@ -43,14 +58,16 @@ Let **t** be the latest completed bar, **p** the preceding bar and **q** the bar
 
 ## Reproduce the examples
 
-The two CSVs in `fixtures/` contain fictional bars and expected values for the tests. Row numbers start at one. Both examples produce exactly one marker at **bar 69** with the default settings.
+The [bullish](fixtures/bullish.csv) and [bearish](fixtures/bearish.csv) CSVs contain fictional bars and expected values for the tests. Row numbers start at one. Both examples produce exactly one marker at **bar 69** with the default settings.
 
 | Example | RSI at 68 → 69 | %K at 69 | %D at 69 | Marker price |
 | --- | --- | --- | --- | --- |
 | Bullish | 41.09 → 45.30 | 5.27 | 17.38 | 142.75 low |
 | Bearish | 58.91 → 54.70 | 94.73 | 82.62 | 157.25 high |
 
-From the source directory with Bash, JDK 25 or newer and the local MotiveWave SDK, run the following commands.
+## Build and test
+
+Use Bash, JDK 25 or newer and a local MotiveWave SDK. Run one of these commands from the repository root.
 
 ```sh
 ./build.sh           # Build and run all headless tests against the packaged JAR
@@ -60,6 +77,19 @@ From the source directory with Bash, JDK 25 or newer and the local MotiveWave SD
 
 Set `JAVA_HOME` to select a JDK. `MW_HOME` defaults to `/Applications/MotiveWave.app/Contents`. Override `MW_SDK` for a separate `mwave_sdk.jar` and `MW_RUNTIME` for the desktop Java and JavaFX classpath used in tests. Building never deploys to an extensions folder. The archives exclude vendor binaries and lesson material.
 
-**Verification scope.** The packaged class and descriptors load with the installed SDK. Tests cover hand-calculated oscillators, both CSVs, warm-up, validity, timing, trend vetoes, chart copies, settings, marker placement and signal dispatch. The callback harness uses synthetic data services and an SDK `SettingsBase` bridge for the desktop theme. Actual desktop import, chart rendering, native indicator parity and live alert delivery remain unverified. No performance or profitability testing was performed.
+### Verification
+
+The v1.0.0 JAR loaded in MotiveWave and displayed both marker directions on desktop charts. The packaged study passed 1,102 calculation checks and 1,528 SDK callback checks. These cover the oscillator examples, timing, warm-up, missing data, trend filters, chart copies, marker placement, replay and signal dispatch. The callback harness uses synthetic data services and an SDK `SettingsBase` bridge for the desktop theme.
+
+Live notification delivery and exact agreement with built-in oscillator implementations remain unverified. The markers flag candidates for review. No trading performance was measured.
+
+**SHA-256 for the v1.0.0 JAR**
+
+```text
+11467f332bc4d7e86fb1d41ecde8bb97355ffefa42903751b847145d7a95c11c
+```
+
+## MotiveWave documentation
+
 
 [SDK guide](https://www.motivewave.com/sdk/MotiveWave_SDK_Programming_Guide.md) · [Study lifecycle](https://www.motivewave.com/sdk/api/study.md) · [Setting descriptors](https://www.motivewave.com/sdk/api/common.desc.md) · [Drawing markers](https://www.motivewave.com/sdk/api/draw.md) · [Data and signals](https://www.motivewave.com/sdk/api/common.md)
