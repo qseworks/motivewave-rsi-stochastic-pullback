@@ -2,7 +2,7 @@
 
 This price overlay marks a completed RSI turn when Stochastic is near an extreme and the trend agrees. Look for a **teal triangle below the low** on a bullish pullback or a **coral triangle above the high** on a bearish one. Hover over a triangle to see the RSI turn, the Stochastic reading and when it occurred.
 
-**[Download the v1.0.0 JAR](https://github.com/qseworks/motivewave-rsi-stochastic-pullback/releases/download/v1.0.0/RSIStochasticPullback.jar)** · [Release notes](https://github.com/qseworks/motivewave-rsi-stochastic-pullback/releases/tag/v1.0.0) · [Installation](#install-and-check-the-study) · [Build and test](#build-and-test)
+**[Earlier v1.0.0 JAR](https://github.com/qseworks/motivewave-rsi-stochastic-pullback/releases/download/v1.0.0/RSIStochasticPullback.jar)** · [Release notes](https://github.com/qseworks/motivewave-rsi-stochastic-pullback/releases/tag/v1.0.0) · [Installation](#install-and-check-the-study) · [Build and test](#build-and-test)
 
 ![Two synthetic pullbacks with a teal triangle below the bullish turn and a coral triangle above the bearish turn on bar 69.](docs/pullbacks.png)
 
@@ -10,8 +10,8 @@ This price overlay marks a completed RSI turn when Stochastic is near an extreme
 
 ## Install and check the study
 
-1. Download **`RSIStochasticPullback.jar`** using the link above. The study requires a Java 25 compatible version of MotiveWave. The JAR is the only file needed for installation.
-2. In MotiveWave, open **Study → All Studies → Import** and select the JAR. On the chart, select **Study → QSE Works → RSI + Stochastic Pullback**. You can also search by name. [MotiveWave’s import instructions](https://docs.motivewave.com/knowledge-base/study/add-a-custom-study)
+1. Use the supplied **`RSIStochasticPullback.jar`** or [build it locally](#build-and-test). The linked v1.0.0 release predates the menu change. The study requires a Java 25 compatible version of MotiveWave. The JAR is the only file needed for installation.
+2. In MotiveWave, open **Study → All Studies → Import** and select the JAR. On the chart, select **Study → qseworks → RSI + Stochastic Pullback**. You can also search by name. [MotiveWave’s import instructions](https://docs.motivewave.com/knowledge-base/study/add-a-custom-study)
 3. Start with several hundred standard time-based candles. Leave alerts off. Look for the study name on the price chart. Cursor data includes RSI, smoothed %K, %D, trend (+1, 0, −1) and both pullback flags.
 4. Hover over a marker. Compare its bar with the preceding two bars using the [mechanical rules](#mechanical-rules). Step through that section in replay. The forming bar should stay unmarked. Reload the same history with the same settings and check for a single marker at that time.
 
@@ -79,9 +79,15 @@ Set `JAVA_HOME` to select a JDK. `MW_HOME` defaults to `/Applications/MotiveWave
 
 ### Verification
 
-The v1.0.0 JAR loaded in MotiveWave and displayed both marker directions on desktop charts. The packaged study passed 1,102 calculation checks and 1,528 SDK callback checks. These cover the oscillator examples, timing, warm-up, missing data, trend filters, chart copies, marker placement, replay and signal dispatch. The callback harness uses synthetic data services and an SDK `SettingsBase` bridge for the desktop theme.
+The v1.0.0 JAR loaded in MotiveWave and displayed both marker directions on desktop charts. The current JAR passed the `qseworks` menu check, 1,102 calculation checks and 1,528 SDK callback checks. These cover the oscillator examples, timing, warm-up, missing data, trend filters, chart copies, marker placement, replay and signal dispatch. The callback harness uses synthetic data services and an SDK `SettingsBase` bridge for the desktop theme.
 
 Live notification delivery and exact agreement with built-in oscillator implementations remain unverified. The markers flag candidates for review. No trading performance was measured.
+
+**SHA-256 for the current `qseworks` JAR**
+
+```text
+b73aa82397597fcaa7181e4e07510e92405d728049902da8bac000b105a56fcb
+```
 
 **SHA-256 for the v1.0.0 JAR**
 

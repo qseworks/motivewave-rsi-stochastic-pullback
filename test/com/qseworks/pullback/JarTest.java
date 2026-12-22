@@ -34,7 +34,7 @@ public final class JarTest {
                 && header.signals() && !header.supportsBarUpdates(), "Study flags");
         require(header.name().equals("RSI + Stochastic Pullback")
                 && header.id().equals("QSE_RSI_STOCHASTIC_PULLBACK")
-                && header.menu().equals("QSE Works"), "Study identity");
+                && header.menu().equals("qseworks"), "Study identity");
         Study study = (Study) type.getConstructor().newInstance();
         study.initialize(null);
         var descriptor = study.getSettingsDescriptor();

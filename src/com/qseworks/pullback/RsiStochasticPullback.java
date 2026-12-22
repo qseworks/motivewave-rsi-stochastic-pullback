@@ -31,7 +31,7 @@ import com.qseworks.pullback.PullbackEngine.Side;
 @StudyHeader(namespace = "com.qseworks", id = "QSE_RSI_STOCHASTIC_PULLBACK",
     name = "RSI + Stochastic Pullback", label = "RSI + Stochastic Pullback",
     desc = "Marks a closed-bar RSI turn from a trend support or resistance zone near a Stochastic extreme.",
-    menu = "QSE Works", overlay = true, signals = true, supportsBarUpdates = false)
+    menu = "qseworks", overlay = true, signals = true, supportsBarUpdates = false)
 public final class RsiStochasticPullback extends Study {
   enum Values { RSI, K, D, TREND, BULLISH, BEARISH }
 
